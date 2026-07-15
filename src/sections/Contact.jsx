@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import SectionWrapper from '../components/SectionWrapper';
 import { db } from '../firebase/config';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import emailjs from '@emailjs/browser'; // 💡 EmailJS Package Imported
 
 const Contact = () => {
     const formRef = useRef();
@@ -16,26 +17,58 @@ const Contact = () => {
         message: ''
     });
 
-    // 💡 1. Upgraded crash-proof direct Firestore data transmission engine
+    // Dynamic input changes handler
+    const handleInputChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
+
+    // 💡 Upgraded hybrid direct Firestore + EmailJS notification engine
     const handleSendEmail = async (e) => {
         e.preventDefault();
         setLoading(true);
         setStatus({ type: null, message: "" });
 
         try {
-            // 🔥 Direct connection with the cloud database repository
+            const cleanName = formData.user_name.trim();
+            const cleanEmail = formData.user_email.trim();
+            const cleanSubject = formData.subject.trim();
+            const cleanMessage = formData.message.trim();
+            const currentTimeString = new Date().toLocaleString('en-US', {
+                timeZone: 'Asia/Karachi',
+                dateStyle: 'medium',
+                timeStyle: 'short'
+            });
+
+            // 🔥 1. Cloud Pipeline: Database (Firestore) mein message securely sync ho raha hai
             await addDoc(collection(db, 'messages'), {
-                name: formData.user_name.trim(),
-                email: formData.user_email.trim(),
-                subject: formData.subject.trim(),
-                message: formData.message.trim(),
+                name: cleanName,
+                email: cleanEmail,
+                subject: cleanSubject,
+                message: cleanMessage,
                 createdAt: serverTimestamp()
             });
+
+            // 📧 2. Notification Pipeline: Fetching variables securely from .env.local
+            const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+            const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+            const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+            // 💡 Template block parameters mapping (matches visual template variables!)
+            const templateParams = {
+                name: cleanName,
+                email: cleanEmail,
+                subject: cleanSubject,
+                message: cleanMessage,
+                time: currentTimeString
+            };
+
+            // Triggering direct secure mail dispatch
+            await emailjs.send(serviceId, templateId, templateParams, publicKey);
 
             // Trigger safe immediate notification success sheet
             setStatus({
                 type: "success",
-                message: "Message securely routed and synchronized in real-time with the dashboard! I will reach out within 24 hours."
+                message: "Message securely routed, logged in cloud, and direct email notification dispatched to Naveed's inbox!"
             });
 
             // Perfect state reset metrics
@@ -43,10 +76,10 @@ const Contact = () => {
             if (formRef.current) formRef.current.reset();
 
         } catch (err) {
-            console.error("Firebase pipeline transmission failure: ", err);
+            console.error("Hybrid transmission pipeline failure: ", err);
             setStatus({
                 type: "error",
-                message: "Cloud database synchronization error. Please check your network connection or message directly via LinkedIn."
+                message: "Data dispatch failed. However, you can write directly to muhammadnaveedmalik278@gmail.com."
             });
         } finally {
             setLoading(false);
@@ -86,22 +119,22 @@ const Contact = () => {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="flex flex-col space-y-1.5">
                                 <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Your Name</label>
-                                <input required type="text" name="user_name" value={formData.user_name} onChange={(e) => setFormData({ ...formData, user_name: e.target.value })} placeholder="John Doe" className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-primary" />
+                                <input required type="text" name="user_name" value={formData.user_name} onChange={handleInputChange} placeholder="John Doe" className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-primary" />
                             </div>
                             <div className="flex flex-col space-y-1.5">
                                 <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Email Address</label>
-                                <input required type="email" name="user_email" value={formData.user_email} onChange={(e) => setFormData({ ...formData, user_email: e.target.value })} placeholder="john@example.com" className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-primary" />
+                                <input required type="email" name="user_email" value={formData.user_email} onChange={handleInputChange} placeholder="john@example.com" className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-primary" />
                             </div>
                         </div>
 
                         <div className="flex flex-col space-y-1.5">
                             <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Subject</label>
-                            <input required type="text" name="subject" value={formData.subject} onChange={(e) => setFormData({ ...formData, subject: e.target.value })} placeholder="Project Partnership/Job Role" className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-primary" />
+                            <input required type="text" name="subject" value={formData.subject} onChange={handleInputChange} placeholder="Project Partnership/Job Role" className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-primary" />
                         </div>
 
                         <div className="flex flex-col space-y-1.5">
                             <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Message Details</label>
-                            <textarea required rows={5} name="message" value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} placeholder="Describe the scope of your project or job opening..." className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-primary resize-none" />
+                            <textarea required rows={5} name="message" value={formData.message} onChange={handleInputChange} placeholder="Describe the scope of your project or job opening..." className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-primary resize-none" />
                         </div>
 
                         {/* Response Banner Feedback alerts notifications */}

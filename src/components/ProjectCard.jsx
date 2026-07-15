@@ -15,6 +15,9 @@ const ProjectCard = ({ project }) => {
         imageUrl = ""
     } = project;
 
+    // 💡 Safe lowercase formatting for robust category checking
+    const formattedCategory = category?.toLowerCase().trim();
+
     return (
         <div className="group rounded-2xl bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full overflow-hidden">
 
@@ -34,9 +37,11 @@ const ProjectCard = ({ project }) => {
                     </div>
                 )}
 
-                {/* 💡 Dynamic Category Badges mapping our customized web structure */}
+                {/* 💡 FIX: Standard badges matching exactly what dashboard saves in DB */}
                 <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-slate-950/80 backdrop-blur-md text-brand-primary px-2.5 py-1 rounded-md border border-slate-800">
-                    {category === 'full stack' ? 'Full Stack MERN / Next.js' : 'React Core Frontend'}
+                    {formattedCategory === 'full stack' || formattedCategory === 'fullstack'
+                        ? 'Full Stack MERN / Next.js'
+                        : 'React Core Frontend'}
                 </span>
             </div>
 

@@ -19,11 +19,13 @@ const AdminDashboard = () => {
 
     // Forms States
     const [globalForm, setGlobalForm] = useState({ bioText: '', resumeUrl: '', profileImageUrl: '' });
+
+    // Project Form States
     const [projectForm, setProjectForm] = useState({ title: '', description: '', category: 'full stack', githubUrl: '', liveUrl: '', tags: '', features: '', imageUrl: '' });
     const [skillForm, setSkillForm] = useState({ name: '', proficiency: '', category: 'frontend' });
 
-    // 💡 Complete State tracking with category classification and imageUrl variables linked
-    const [certForm, setCertForm] = useState({ title: '', issuer: '', date: '', category: 'core', imageUrl: '' });
+    // 💡 FIX: Mapped initial form state to 'core certifications' to sync with frontend filters seamlessly
+    const [certForm, setCertForm] = useState({ title: '', issuer: '', date: '', category: 'core certifications', imageUrl: '' });
 
     const [expForm, setExpForm] = useState({ role: '', organization: '', startDate: '', endDate: '', responsibilities: '', tags: '', isCurrent: false, certificateUrl: '' });
     const [eduForm, setEduForm] = useState({ degree: '', institution: '', category: 'University', startDate: '', endDate: '', isCurrent: false, imageUrl: '' });
@@ -287,7 +289,7 @@ const AdminDashboard = () => {
 
                     {/* CERTIFICATES FORM */}
                     {activeTab === 'certificates' && (
-                        <form onSubmit={(e) => handleSubmit(e, 'certificates', certForm, setCertForm, { title: '', issuer: '', date: '', category: 'core', imageUrl: '' })} className="space-y-5">
+                        <form onSubmit={(e) => handleSubmit(e, 'certificates', certForm, setCertForm, { title: '', issuer: '', date: '', category: 'core certifications', imageUrl: '' })} className="space-y-5">
                             <h3 className="text-lg font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2">Register Credential</h3>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="flex flex-col space-y-1.5"><label className="text-xs font-bold text-slate-400 uppercase">Title</label><input required type="text" value={certForm.title} onChange={(e) => setCertForm({ ...certForm, title: e.target.value })} className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-4 py-3 text-sm focus:outline-none dark:text-white" /></div>
@@ -297,14 +299,14 @@ const AdminDashboard = () => {
                                 <div className="flex flex-col space-y-1.5"><label className="text-xs font-bold text-slate-400 uppercase">Timeline Date / Achievement Date</label><input required type="text" placeholder="e.g., May 2026" value={certForm.date} onChange={(e) => setCertForm({ ...certForm, date: e.target.value })} className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-4 py-3 text-sm focus:outline-none dark:text-white" /></div>
                                 <div className="flex flex-col space-y-1.5">
                                     <label className="text-xs font-bold text-slate-400 uppercase">Classification</label>
+                                    {/* 💡 FIX: Drodown values strictly synced with your actual frontend filtering strings */}
                                     <select value={certForm.category} onChange={(e) => setCertForm({ ...certForm, category: e.target.value })} className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-4 py-3 text-sm focus:outline-none dark:text-white">
-                                        <option value="core">Core Certification</option>
-                                        <option value="workshop">Workshops & Seminars</option>
+                                        <option value="core certifications">Core Certifications</option>
+                                        <option value="workshops & seminars">Workshops & Seminars</option>
                                     </select>
                                 </div>
                             </div>
 
-                            {/* 💡 100% Updated Image URL Box added directly inside certificates stream code */}
                             <div className="flex flex-col space-y-1.5">
                                 <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Certificate Image URL (Postimages Direct Link)</label>
                                 <input type="text" placeholder="https://i.postimg.cc/... (ends in .png/.jpg)" value={certForm.imageUrl} onChange={(e) => setCertForm({ ...certForm, imageUrl: e.target.value })} className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-4 py-3 text-sm focus:outline-none dark:text-white" />

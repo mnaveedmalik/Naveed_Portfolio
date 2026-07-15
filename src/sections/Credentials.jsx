@@ -2,22 +2,22 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SectionWrapper from '../components/SectionWrapper';
 import SkeletonLoader from '../components/SkeletonLoader';
-import CertificateCard from '../components/CertificateCard'; // 💡 1. Directly imported our clean upgraded card component
-import { db } from '../firebase/config'; // 💡 2. Hooked directly with Firestore config
+import CertificateCard from '../components/CertificateCard';
+import { db } from '../firebase/config';
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
 import { fadeInUp, staggerContainer } from '../utils/motionVariants';
 
 const Credentials = () => {
-    const [activeTab, setActiveTab] = useState('all'); // 💡 3. Default state locked on 'all' to show comprehensive view
+    const [activeTab, setActiveTab] = useState('all');
     const [certs, setCerts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    // Filter Navigation Matrix including the new combined layout chip
+    // 💡 FIX: Keys are now perfectly synchronized with AdminDashboard database strings
     const tabOptions = [
-        { label: "All ", key: "all" },
-        { label: "Core Certifications", key: "core" },
-        { label: "Workshops & Seminars", key: "workshop" }
+        { label: "All", key: "all" },
+        { label: "Core Certifications", key: "core certifications" },
+        { label: "Workshops & Seminars", key: "workshops & seminars" }
     ];
 
     // Real-time Database synchronization pipeline
@@ -42,10 +42,22 @@ const Credentials = () => {
         return () => unsubscribe();
     }, []);
 
-    // 💡 4. Filter processing matrix checking normalized categories securely
+    // 💡 FIX: Removed double arrow callback bug and added absolute backward compatibility support
     const filteredCerts = activeTab === 'all'
         ? certs
-        : certs.filter(c => p => c.category?.toLowerCase().trim() === activeTab.trim());
+        : certs.filter(c => {
+            const dbCategory = c.category ? String(c.category).toLowerCase().trim() : '';
+            const activeFilter = activeTab.toLowerCase().trim();
+
+            // Supports both older short keys and newer long database strings simultaneously
+            if (activeFilter === 'core certifications') {
+                return dbCategory === 'core' || dbCategory === 'core certifications';
+            }
+            if (activeFilter === 'workshops & seminars') {
+                return dbCategory === 'workshop' || dbCategory === 'workshops & seminars';
+            }
+            return dbCategory === activeFilter;
+        });
 
     return (
         <SectionWrapper id="credentials" className="w-full bg-slate-100/50 dark:bg-slate-900/10">
@@ -59,7 +71,7 @@ const Credentials = () => {
                     Certifications & Professional Training
                 </h2>
 
-                {/* Tab Selection Filter Control Node with new 3-tab layout design */}
+                {/* Tab Selection Filter Control Node with exact keys matching structure */}
                 <div className="flex items-center justify-center pt-2">
                     <div className="p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200/40 dark:border-slate-800 flex flex-wrap justify-center gap-1">
                         {tabOptions.map((tab) => (
@@ -103,12 +115,12 @@ const Credentials = () => {
                         {filteredCerts.map((cert) => (
                             <motion.div
                                 layout
+                                tokens={{ layoutDependency: activeTab }}
                                 key={cert.docId || cert.title}
                                 variants={fadeInUp}
                                 exit={{ opacity: 0, scale: 0.95 }}
                                 className="h-full"
                             >
-                                {/* 💡 5. Injected clean upgraded certificate card system */}
                                 <CertificateCard cert={cert} />
                             </motion.div>
                         ))}

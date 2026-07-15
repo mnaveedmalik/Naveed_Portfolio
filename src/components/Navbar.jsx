@@ -16,12 +16,14 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    // 💡 FIX: Added 'Certifications' linking perfectly with #credentials id anchor row
     const navLinks = [
         { name: 'Home', id: '#home' },
         { name: 'About', id: '#about' },
         { name: 'Skills', id: '#skills' },
         { name: 'Experience', id: '#experience' },
         { name: 'Projects', id: '#projects' },
+        { name: 'Certifications', id: '#credentials' },
         { name: 'Contact', id: '#contact' },
     ];
 
@@ -34,14 +36,14 @@ const Navbar = () => {
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
 
-                {/* 💡 Left Side Empty Spacer to keep layout balanced */}
+                {/* Left Side Empty Spacer to keep layout balanced */}
                 <div className="flex-shrink-0 w-10">
                     <a href="#home" className="text-xl font-bold tracking-wider text-slate-900 dark:text-white">
                         {/* Dot removed successfully */}
                     </a>
                 </div>
 
-                {/* Desktop Navigation */}
+                {/* Desktop Navigation Menu Links Layout */}
                 <nav className="hidden md:flex items-center space-x-8">
                     {navLinks.map((link) => (
                         <a
@@ -54,12 +56,12 @@ const Navbar = () => {
                     ))}
                 </nav>
 
-                {/* 💡 Right Side Empty Spacer or Desktop Action Placeholder (Theme Toggle & Resume Removed) */}
+                {/* Right Side Empty Spacer or Desktop Action Placeholder */}
                 <div className="hidden md:flex items-center space-x-4 w-10">
                     {/* ThemeToggle and Resume elements cleaned completely */}
                 </div>
 
-                {/* Mobile Controller Buttons (Theme Toggle Removed, Menu List kept only) */}
+                {/* Mobile Controller Buttons Drawer Trigger */}
                 <div className="flex items-center md:hidden">
                     <button
                         onClick={() => setIsOpen(!isOpen)}

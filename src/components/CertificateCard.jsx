@@ -8,9 +8,12 @@ const CertificateCard = ({ cert }) => {
         title = "Untitled Credential",
         issuer = "Unknown Issuer",
         date = "Date N/A",
-        category = "core",
-        imageUrl = "" // 💡 100% Fixed Variable hook layers mapped
+        category = "core", // Fallback to 'core' if undefined
+        imageUrl = ""
     } = cert;
+
+    // 💡 FIX: Robust lowercase and trimmed check to handle any dynamic DB inputs safely
+    const formattedCategory = category ? String(category).toLowerCase().trim() : 'core';
 
     return (
         <div className="group rounded-2xl bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full overflow-hidden hover:translate-y-[-2px]">
@@ -31,10 +34,12 @@ const CertificateCard = ({ cert }) => {
                     </div>
                 )}
 
-                {/* Clean Dynamic Category Badges overlay inside visual block */}
-                <span className={`absolute top-3 left-3 text-[9px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md border backdrop-blur-md bg-slate-950/80 border-slate-800 z-10 ${category === 'core' ? 'text-brand-primary' : 'text-emerald-400'
+                {/* 💡 FIX: Standard badges matching exactly what dashboard saves in DB ('core' / 'workshop') */}
+                <span className={`absolute top-3 left-3 text-[9px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md border backdrop-blur-md bg-slate-950/80 border-slate-800 z-10 ${formattedCategory === 'core'
+                        ? 'text-brand-primary border-brand-primary/20'
+                        : 'text-emerald-400 border-emerald-500/20'
                     }`}>
-                    {category === 'core' ? 'Core Certification' : 'Workshop / Seminar'}
+                    {formattedCategory === 'core' ? 'Core Certification' : 'Workshop / Seminar'}
                 </span>
             </div>
 
