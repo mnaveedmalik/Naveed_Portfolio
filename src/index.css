@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* Hamein theme config ke liye alag se file nahi chahiye, hum CSS variables use karenge jo v4 ka standard hai */
+@theme {
+  --color-brand-primary: #0284c7;
+  /* Premium Sky Blue */
+  --color-brand-dark: #0f172a;
+  /* Slate 900 */
+  --color-brand-light: #f8fafc;
+  /* Slate 50 */
+}
+
+/* Smooth linear theme transitions */
+html,
+body {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+  scroll-behavior: smooth;
+}
