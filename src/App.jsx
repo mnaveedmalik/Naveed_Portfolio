@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import  { useState, useEffect } from 'react';
 import MainLayout from './layouts/MainLayout';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -55,4 +55,4 @@ function App() {
   );
 }
 
-export default App; scrollBy
+export default App; 

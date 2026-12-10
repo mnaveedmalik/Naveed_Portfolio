@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import  { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import SectionWrapper from '../components/SectionWrapper';
 import { fadeInUp, staggerContainer, floatAnimation } from '../utils/motionVariants';
@@ -64,7 +64,7 @@ const Hero = () => {
                     </motion.h1>
 
                     <motion.h2 variants={fadeInUp} className="text-xl sm:text-2xl font-bold text-slate-600 dark:text-slate-400">
-                        Full Stack MERN & Web Application Developer
+                        Full Stack Web App Developer
                     </motion.h2>
 
                     {/* Dynamic Bio Text */}
@@ -97,7 +97,7 @@ const Hero = () => {
                     {/* Core Social Handles */}
                     <motion.div variants={fadeInUp} className="flex items-center justify-center lg:justify-start space-x-4 pt-6">
                         <a
-                            href="https://linkedin.com"
+                            href="https://www.linkedin.com/in/muhammad-naveed-707418284"
                             target="_blank"
                             rel="noreferrer"
                             className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 hover:text-brand-primary hover:border-brand-primary transition-all flex items-center justify-center"
@@ -105,7 +105,7 @@ const Hero = () => {
                             <i className="bi bi-linkedin text-[18px] leading-none"></i>
                         </a>
                         <a
-                            href="https://github.com"
+                            href="https://github.com/mnaveedmalik"
                             target="_blank"
                             rel="noreferrer"
                             className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all flex items-center justify-center"

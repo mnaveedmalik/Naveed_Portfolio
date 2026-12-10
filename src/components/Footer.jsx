@@ -27,7 +27,7 @@ const Footer = () => {
                 {/* Right Side Social Connect + Back To Top */}
                 <div className="flex items-center space-x-4">
                     <a
-                        href="https://github.com"
+                        href="https://github.com/mnaveedmalik"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 transition-all hover:scale-105 flex items-center justify-center"
@@ -37,7 +37,7 @@ const Footer = () => {
                         <i className="bi bi-github text-[18px] leading-none"></i>
                     </a>
                     <a
-                        href="https://linkedin.com"
+                        href="https://www.linkedin.com/in/muhammad-naveed-707418284"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-brand-primary dark:hover:text-sky-400 bg-slate-100 dark:bg-slate-800 transition-all hover:scale-105 flex items-center justify-center"
