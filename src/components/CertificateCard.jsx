@@ -1,5 +1,3 @@
-import React from 'react';
-
 const CertificateCard = ({ cert }) => {
     if (!cert) return null;
 

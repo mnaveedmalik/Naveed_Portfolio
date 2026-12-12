@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import  { useRef, useState } from 'react';
 import SectionWrapper from '../components/SectionWrapper';
 import { db } from '../firebase/config';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
@@ -68,7 +68,7 @@ const Contact = () => {
             // Trigger safe immediate notification success sheet
             setStatus({
                 type: "success",
-                message: "Message securely routed, logged in cloud, and direct email notification dispatched to Naveed's inbox!"
+                message: "Thank you! Your message has been successfully submitted. I'll review your inquiry and get back to you soon.s"
             });
 
             // Perfect state reset metrics
