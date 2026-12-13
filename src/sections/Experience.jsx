@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import  { useState, useEffect } from 'react';
 import SectionWrapper from '../components/SectionWrapper';
 import DynamicTimeline from '../components/DynamicTimeline';
-import { db } from '../firebase/config'; // 💡 Direct Firebase connection
+import { db } from '../firebase/config'; 
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
 
 const Experience = () => {

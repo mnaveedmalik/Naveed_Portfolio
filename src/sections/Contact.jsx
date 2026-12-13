@@ -1,13 +1,25 @@
-import  { useRef, useState } from 'react';
+
+import { useRef, useState, useEffect } from 'react';
 import SectionWrapper from '../components/SectionWrapper';
 import { db } from '../firebase/config';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import emailjs from '@emailjs/browser'; // 💡 EmailJS Package Imported
+import emailjs from '@emailjs/browser';
 
 const Contact = () => {
     const formRef = useRef();
     const [status, setStatus] = useState({ type: null, message: "" });
     const [loading, setLoading] = useState(false);
+
+    // Automatically hide success/error messages after 5 seconds
+    useEffect(() => {
+        if (!status.type) return;
+
+        const timer = setTimeout(() => {
+            setStatus({ type: null, message: "" });
+        }, 5000);
+
+        return () => clearTimeout(timer);
+    }, [status]);
 
     // Dynamic state management for real-time input fields tracking
     const [formData, setFormData] = useState({
@@ -22,7 +34,7 @@ const Contact = () => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    // 💡 Upgraded hybrid direct Firestore + EmailJS notification engine
+    // Hybrid direct Firestore + EmailJS notification engine
     const handleSendEmail = async (e) => {
         e.preventDefault();
         setLoading(true);
@@ -39,7 +51,7 @@ const Contact = () => {
                 timeStyle: 'short'
             });
 
-            // 🔥 1. Cloud Pipeline: Database (Firestore) mein message securely sync ho raha hai
+            // 1. Cloud Pipeline: Save message in Firestore
             await addDoc(collection(db, 'messages'), {
                 name: cleanName,
                 email: cleanEmail,
@@ -48,12 +60,12 @@ const Contact = () => {
                 createdAt: serverTimestamp()
             });
 
-            // 📧 2. Notification Pipeline: Fetching variables securely from .env.local
+            // 2. EmailJS Notification Pipeline
             const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
             const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
             const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-            // 💡 Template block parameters mapping (matches visual template variables!)
+            // Template parameters mapping
             const templateParams = {
                 name: cleanName,
                 email: cleanEmail,
@@ -62,16 +74,16 @@ const Contact = () => {
                 time: currentTimeString
             };
 
-            // Triggering direct secure mail dispatch
+            // Send email notification
             await emailjs.send(serviceId, templateId, templateParams, publicKey);
 
-            // Trigger safe immediate notification success sheet
+            // Success notification
             setStatus({
                 type: "success",
-                message: "Thank you! Your message has been successfully submitted. I'll review your inquiry and get back to you soon.s"
+                message: "Thank you for reaching out! Your message has been received successfully. I'll get back to you soon."
             });
 
-            // Perfect state reset metrics
+            // Reset form after successful submission
             setFormData({ user_name: '', user_email: '', subject: '', message: '' });
             if (formRef.current) formRef.current.reset();
 
@@ -96,9 +108,11 @@ const Contact = () => {
                         <i className="bi bi-chat-left-text text-[15px] leading-none"></i>
                         <span>Inquiries</span>
                     </div>
+
                     <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                         Let's Start a Project Together.
                     </h2>
+
                     <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 leading-relaxed">
                         Have an open vacancy, full-stack software system assignment, or workflow automation requirement? Drop a message, and let's jump on a discovery call.
                     </p>
@@ -121,6 +135,7 @@ const Contact = () => {
                                 <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Your Name</label>
                                 <input required type="text" name="user_name" value={formData.user_name} onChange={handleInputChange} placeholder="John Doe" className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-primary" />
                             </div>
+
                             <div className="flex flex-col space-y-1.5">
                                 <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Email Address</label>
                                 <input required type="email" name="user_email" value={formData.user_email} onChange={handleInputChange} placeholder="john@example.com" className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-primary" />

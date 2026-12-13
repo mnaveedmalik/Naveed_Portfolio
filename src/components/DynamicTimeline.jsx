@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+
+import { useState } from 'react';
 
 const DynamicTimeline = ({ items = [], type = "work" }) => {
     const [selectedImage, setSelectedImage] = useState(null); // For fullscreen view modal
 
     return (
-        <div className="relative border-l-2 border-slate-200 dark:border-slate-800 ml-4 md:ml-6 space-y-10 w-full max-w-4xl mx-auto py-4">
+        <div className="relative border-l-2 border-slate-200 dark:border-slate-800 ml-2 md:ml-6 space-y-10 w-full max-w-4xl mx-auto py-4">
             {(items || []).map((item, index) => {
                 // Safe checking for edge-case ongoing status conditions
                 const isOngoing = item.isCurrent || item.status?.toLowerCase() === 'ongoing' || item.status?.toLowerCase() === 'continue';
@@ -19,7 +20,7 @@ const DynamicTimeline = ({ items = [], type = "work" }) => {
                 const graphicSrc = isWorkType ? item.certificateUrl : item.imageUrl;
 
                 return (
-                    <div key={item.id || item.docId || index} className="relative pl-8 md:pl-10 group">
+                    <div key={item.id || item.docId || index} className="relative pl-6 md:pl-10 group min-w-0">
                         {/* Timeline Pulsating Node Indicator Anchor */}
                         <span className="absolute left-[-9px] top-1.5 bg-white dark:bg-[#0f172a] border-2 border-brand-primary rounded-full w-4 h-4 group-hover:scale-125 transition-transform duration-200 flex items-center justify-center z-10">
                             <span className={`w-1.5 h-1.5 rounded-full bg-brand-primary ${isOngoing ? 'animate-ping' : ''}`} />
